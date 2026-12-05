@@ -35,7 +35,7 @@ Package manager is **npm** (`package-lock.json`). Use `npm install` / `npm ci`. 
 ```
 src/app/layout.tsx        Fonts (next/font/local + Roboto Mono fallback), metadata, CRT overlay,
                           GlitchScramble, Analytics
-src/app/page.tsx          Server component. Fetches Curius highlights (revalidate = 3600), renders PortfolioGrid
+src/app/page.tsx          Server component. Renders PortfolioGrid inside <main>
 src/app/not-found.tsx     Terminal-style 404 ("bash: cd: /path: No such file or directory")
 src/app/globals.css       Type scale, baseline grid, layout vars, terminal styles, all keyframes
 src/components/
@@ -49,7 +49,6 @@ src/components/
   NameWithBlob.tsx        Name + yellow dot easter egg (cursor follow, click-to-place dots, audio, yellow flood)
   TypeSpecimen.tsx        Live specimen for the Typefaces project (sizes in cqw)
   MissingPath.tsx         Prints the requested path on the 404 page
-src/lib/curius.ts         Scrapes public Curius JSON for recent highlights + article author metadata
 public/screenshots/       Project preview media (.mp4 videos, .jpg/.png stills)
 public/fonts/             Berkeley Mono (body) + display faces for the Typefaces specimen
 public/audio/             Easter-egg sound clips
@@ -95,17 +94,13 @@ Defined by CSS vars in `globals.css`:
 
 - `--gutter`: `clamp(1rem, 3.5vw, 3rem)`; `--main-w`: content width (64rem max); `--peek`: room kept free for the preview at wide sizes.
 - **< 48rem**: single column, whole page scrolls.
-- **≥ 48rem**: two columns (bio/links/reading | projects/talks), each scrolls independently inside a `100svh` viewport, solid `#1f1f23` divider, scrollbars hidden.
+- **≥ 48rem**: two columns (bio/links | leadership/projects/talks), each scrolls independently inside a `100svh` viewport, solid `#1f1f23` divider, scrollbars hidden.
 - **≥ 72rem (`split` breakpoint, custom Tailwind breakpoint)**: preview panel docks beside the content (no backdrop, no close button). Below it, the panel slides over with a dimmed backdrop and an × button.
 - Story previews open at the same panel width as projects. Unlike project media (which bleeds off the right edge), story sliders/images are `w-full` inside a right gutter so they're never cropped.
 
 Check both sides of 48rem and 72rem after layout changes.
 
 In the two-column layout each scroll column ends with 5 baselines of bottom padding.
-
-## Curius "Highlighted Reading"
-
-`src/lib/curius.ts` uses Curius's undocumented public API (`/api/users/6861/links`) and fetches each article's HTML to find an author (`meta[name=author]` → JSON-LD → `article:author` → `og:site_name` → hostname). Everything goes through Next's fetch cache with 1-hour revalidation. Every failure path returns `[]`/`null`, and the section is hidden when empty, so a Curius outage must never break the page. Keep it that way.
 
 ## Gotchas
 
