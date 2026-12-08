@@ -37,6 +37,18 @@ const PROJECTS: Project[] = [
     shadow: true,
   },
   {
+    id: "word-upon-word",
+    title: "Word Upon Word",
+    status: "Live",
+    year: "2025",
+    role: "solo, design + build",
+    listDescription: "Learn Russian through comprehensible input.",
+    previewDescription:
+      "An interactive language learning app that teaches Russian through comprehensible input, with inline word definitions and pronunciation guides.",
+    url: "https://worduponword.app/",
+    screenshot: "/screenshots/word-mobile.jpg",
+  },
+  {
     id: "tolkovanye",
     title: "Tолкование",
     status: "Live",
@@ -48,18 +60,6 @@ const PROJECTS: Project[] = [
     url: "https://tolkovanye.netlify.app/",
     screenshot: "/screenshots/tolkovanye-studio-blk.mp4",
     shadow: true,
-  },
-  {
-    id: "word-upon-word",
-    title: "Word Upon Word",
-    status: "Live",
-    year: "2024",
-    role: "solo, design + build",
-    listDescription: "Learn Russian through comprehensible input.",
-    previewDescription:
-      "An interactive language learning app that teaches Russian through comprehensible input, with inline word definitions and pronunciation guides.",
-    url: "https://worduponword.app/",
-    screenshot: "/screenshots/word-mobile.jpg",
   },
   {
     id: "eat-your-greens",
@@ -77,6 +77,7 @@ const PROJECTS: Project[] = [
     id: "yeshuas-purpose",
     title: "Yeshua\u2019s Purpose",
     status: "Live",
+    year: "2024",
     role: "solo, design + build",
     listDescription: "Follow a timeline about the promised Messiah.",
     previewDescription:
@@ -85,26 +86,28 @@ const PROJECTS: Project[] = [
     screenshot: "/screenshots/yeshua.jpg",
   },
   {
-    id: "covenants",
-    title: "\u05D1\u05E8\u05D9\u05EA\u05D5\u05EA",
-    status: "Live",
-    role: "solo, design + build",
-    listDescription: "Review covenant details throughout history.",
-    previewDescription:
-      "An interactive visualization mapping the covenants throughout biblical history, showing how they build upon each other.",
-    url: "https://codepen.io/mapk/full/VwKeqeB",
-    screenshot: "/screenshots/covenants.jpg",
-  },
-  {
     id: "typefaces",
     title: "Typefaces",
     status: "Live",
+    year: "2024",
     role: "solo, design + build",
     listDescription: "Check out a few typefaces I designed.",
     previewDescription:
       "A collection of custom-designed typefaces exploring geometric forms and modular letter construction.",
     url: "https://mapk.gumroad.com/",
     typeSpecimen: true,
+  },
+  {
+    id: "covenants",
+    title: "\u05D1\u05E8\u05D9\u05EA\u05D5\u05EA",
+    status: "Live",
+    year: "2020",
+    role: "solo, design + build",
+    listDescription: "Review covenant details throughout history.",
+    previewDescription:
+      "An interactive visualization mapping the covenants throughout biblical history, showing how they build upon each other.",
+    url: "https://codepen.io/mapk/full/VwKeqeB",
+    screenshot: "/screenshots/covenants.jpg",
   },
 ];
 
@@ -303,6 +306,7 @@ const PortfolioGrid = () => {
     title: string,
     description: string,
     titleClassName = "",
+    year?: string,
   ) => {
     const isActive = selectedId === id;
     return (
@@ -311,16 +315,24 @@ const PortfolioGrid = () => {
           type="button"
           data-project-button
           onClick={() => handleProjectClick(id)}
-          className={`cursor-pointer text-left transition-colors ${
+          className={`grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-x-[1ch] text-left transition-colors ${
             isActive ? "text-[#eeff0d]" : "text-white hover:text-[#eeff0d]"
           }`}
           aria-label={`Preview ${title}`}
           aria-pressed={isActive}
         >
-          <span className={titleClassName}>{title}</span>
-          <br />
+          {year && (
+            <span
+              data-no-scramble
+              className={`text-sm ${isActive ? "text-[#eeff0d]" : "text-zinc-400"}`}
+            >
+              {year}
+            </span>
+          )}
+          {/* Title and description share the second column (hanging indent). */}
+          <span className={`col-start-2 ${titleClassName}`}>{title}</span>
           <span
-            className={`text-sm ${isActive ? "text-[#eeff0d]" : "text-zinc-400"}`}
+            className={`col-start-2 text-sm ${isActive ? "text-[#eeff0d]" : "text-zinc-400"}`}
           >
             {description}
           </span>
@@ -442,6 +454,7 @@ const PortfolioGrid = () => {
                   project.id === "tolkovanye"
                     ? "text-xs leading-[var(--baseline)]"
                     : "",
+                  project.year,
                 ),
               )}
             </ul>

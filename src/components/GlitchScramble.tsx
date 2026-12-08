@@ -58,6 +58,8 @@ function textNodesOf(el: Element) {
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode as Text;
+    // Opt-out: text inside [data-no-scramble] (e.g. list years) stays put.
+    if (node.parentElement?.closest("[data-no-scramble]")) continue;
     if (node.nodeValue?.trim()) nodes.push(node);
   }
   return nodes;
