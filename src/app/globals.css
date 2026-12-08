@@ -212,9 +212,9 @@ body a > span.email-address {
   align-items: start;
 }
 
-/* Talks: wider gap between the year and the title. */
+/* Talks: one-character gap between the year and the title. */
 .list-row.talk-row {
-  column-gap: 3ch;
+  column-gap: 1ch;
 }
 
 /* CRT: faint scanlines + vignette over everything; never blocks input. */
