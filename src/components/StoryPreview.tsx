@@ -96,20 +96,24 @@ const StoryPreview = ({ story }: { story: Story }) => (
     )}
 
     {story.stats && (
-      <ul className="grid w-full max-w-[1280px] grid-cols-1 gap-[var(--baseline)] min-[30rem]:grid-cols-2 min-[60rem]:grid-cols-4">
-        {story.stats.map((s, i) => (
-          <li
-            key={s.value}
-            className="stat-card glitch-in flex flex-col rounded-[4px] border border-[#1f1f23] bg-[#111113] px-3 py-[calc(var(--baseline)-1px)]"
-            style={delay(0.4 + i * 0.05)}
-          >
-            <div className="text-2xl leading-[calc(var(--baseline)*2)] text-white">
-              {s.value}
-            </div>
-            <p className="text-sm text-zinc-400">{s.label}</p>
-          </li>
-        ))}
-      </ul>
+      // Columns follow the panel's width (container query), not the viewport:
+      // the docked panel can be narrow on a wide screen.
+      <div className="@container w-full max-w-[1280px]">
+        <ul className="grid grid-cols-1 gap-[var(--baseline)] @min-[24rem]:grid-cols-2 @min-[44rem]:grid-cols-4">
+          {story.stats.map((s, i) => (
+            <li
+              key={s.value}
+              className="stat-card glitch-in flex flex-col rounded-[4px] border border-[#1f1f23] bg-[#111113] px-3 py-[calc(var(--baseline)-1px)]"
+              style={delay(0.4 + i * 0.05)}
+            >
+              <div className="text-2xl leading-[calc(var(--baseline)*2)] text-white">
+                {s.value}
+              </div>
+              <p className="text-sm text-zinc-400">{s.label}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     )}
 
     <div
