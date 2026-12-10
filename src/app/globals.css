@@ -141,8 +141,11 @@ body a > span.email-address {
 }
 
 /* Each line glitches in place; --i sets its position in the stagger. */
+/* `backwards`, not `both`: the 100% keyframe is the resting style anyway, and
+   with steps() Chrome can hold the 80% frame (translateX(-1px)) as the fill,
+   which leaves every line 1px off its column edge. */
 .glitch-in {
-  animation: glitch-in 0.3s steps(1, end) both;
+  animation: glitch-in 0.3s steps(1, end) backwards;
   animation-delay: calc(var(--intro-delay) + var(--i, 0) * 30ms);
 }
 
@@ -152,20 +155,66 @@ body a > span.email-address {
 
 /* Scrambled-glyph colours live in GlitchScramble.tsx (::highlight won't parse here). */
 
+/* Vertical dividers: a #1f1f23 line with a short notch at the top and bottom of
+   the viewport, the same 1px weight and zinc-600 as the tree glyphs (├─ └─).
+   Drawn with border-image so the notches stay put while the columns scroll. */
+:root {
+  /* Second column: year (4 chars at text-sm; Berkeley Mono is 0.6em per char),
+     a 2-char gap, then titles. Headings and the title rule line up on --title-x. */
+  --year-gap: calc(2 * 0.6 * var(--text-sm));
+  --title-x: calc(4 * 0.6 * var(--text-sm) + var(--year-gap));
+  --notch: 0.625rem;
+  --divider-line: linear-gradient(
+    to bottom,
+    #52525b 0 var(--notch),
+    #1f1f23 var(--notch) calc(100% - var(--notch)),
+    #52525b calc(100% - var(--notch))
+  );
+}
+
+.notched-divider {
+  border-image: var(--divider-line) 1;
+}
+
+/* Standalone 1px notched line (the docked preview panel's edge). */
+.notched-rule {
+  background: var(--divider-line);
+}
+
 /* The column divider flickers on with the first line of its column. */
+/* --title-rule is only set at two columns; below that it falls back to none. */
 @keyframes divider-in {
   0% {
+    border-image-source: none;
     border-left-color: transparent;
+    background-image: none;
   }
   20% {
-    border-left-color: #1f1f23;
+    border-image-source: var(--divider-line);
+    background-image: var(--title-rule, none);
   }
   40% {
+    border-image-source: none;
     border-left-color: transparent;
+    background-image: none;
   }
   60%,
   100% {
-    border-left-color: #1f1f23;
+    border-image-source: var(--divider-line);
+    background-image: var(--title-rule, none);
+  }
+}
+
+/* Same flicker for the left column's background-drawn rule. */
+@keyframes rule-in {
+  0%,
+  40% {
+    background-image: none;
+  }
+  20%,
+  60%,
+  100% {
+    background-image: var(--divider-line);
   }
 }
 
@@ -212,12 +261,12 @@ body a > span.email-address {
   align-items: start;
 }
 
-/* Talks: one-character gap between the year and the title. */
+/* Talks: same year-to-title gap as projects. */
 .list-row.talk-row {
-  column-gap: 1ch;
+  column-gap: var(--year-gap);
 }
 
-/* CRT: faint scanlines + vignette over everything; never blocks input. */
+/* CRT: faint scanlines over everything; never blocks input. */
 @keyframes crt-flicker {
   0%,
   100% {
@@ -240,11 +289,6 @@ body a > span.email-address {
       transparent 2px,
       rgb(0 0 0 / 0.18) 2px,
       rgb(0 0 0 / 0.18) 3px
-    ),
-    radial-gradient(
-      ellipse at center,
-      transparent 60%,
-      rgb(0 0 0 / 0.35) 100%
     );
   animation: crt-flicker 6s ease-in-out infinite;
 }
@@ -305,6 +349,63 @@ body a > span.email-address {
 }
 .yellow-bg-active a:hover {
   color: #0a0a0b !important;
+}
+/* On the yellow flood, rules and scanlines are a faint darker yellow (black at
+   low alpha) instead of gray: the line barely shows, the notches a touch more. */
+.yellow-bg-active {
+  --divider-line: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.22) 0 var(--notch),
+    rgb(0 0 0 / 0.08) var(--notch) calc(100% - var(--notch)),
+    rgb(0 0 0 / 0.22) calc(100% - var(--notch))
+  );
+}
+.yellow-bg-active .crt {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    rgb(0 0 0 / 0.05) 2px,
+    rgb(0 0 0 / 0.05) 3px
+  );
+}
+/* Selected item on the yellow flood: the yellow accent would vanish, so the
+   title goes inverse video (dark block, yellow text, like the text selection
+   here) and its year and description go near-black. */
+.yellow-bg-active [data-project-button][aria-pressed="true"],
+.yellow-bg-active [data-project-button][aria-pressed="true"] > span {
+  color: #18181b !important;
+}
+.yellow-bg-active [data-project-button][aria-pressed="true"] > [data-item-title],
+.yellow-bg-active
+  [data-project-button][aria-pressed="true"]:not(:has([data-item-title])) {
+  justify-self: start;
+  background-color: #1f1f23;
+  color: #eeff0d !important;
+}
+/* Preview panel on the yellow flood. Docked (split+) it's see-through so the
+   flood's expanding circle shows through it; as a slide-over it's solid yellow
+   so the page underneath doesn't show. Media frames stay dark like screens. */
+.yellow-bg-active .preview-overlay-panel {
+  background-color: #eeff0d;
+}
+@media (min-width: 72rem) {
+  .yellow-bg-active .preview-overlay-panel {
+    background-color: transparent;
+  }
+}
+.yellow-bg-active .stat-card {
+  background-color: rgb(0 0 0 / 0.05);
+  border-color: rgb(0 0 0 / 0.12);
+}
+.yellow-bg-active .caption-underline {
+  background-color: #18181b;
+}
+.yellow-bg-active .panel-close {
+  color: #52525b;
+}
+.yellow-bg-active .panel-close:hover {
+  color: #18181b;
 }
 /* Shared baseline rhythm for cross-column line alignment */
 .baseline-grid {
@@ -382,8 +483,10 @@ body a > span.email-address {
 
 /* Two columns side-by-side: gutters, border, independent scroll */
 @media (min-width: 48rem) {
+  /* The second column takes the width of its longest line, so project and talk
+     lines never wrap; the bio column gets the rest (never below 15rem). */
   .portfolio-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, max-content);
   }
 
   .baseline-grid {
@@ -403,6 +506,25 @@ body a > span.email-address {
     padding-right: var(--gutter);
     overflow-y: auto;
     overscroll-behavior: contain;
+    /* Notched rule flush against the text's left edge. A background (not a
+       border) so it can sit inside the padding; on a scroll container it stays
+       put while the content scrolls. */
+    background: var(--divider-line) no-repeat calc(1rem - 1px) 0 / 1px 100%;
+    animation: rule-in 0.3s steps(1, end) both;
+    animation-delay: var(--intro-delay);
+  }
+
+  /* Slide the tree glyphs (├─ └─) left so their vertical stroke sits on that
+     rule: Berkeley Mono draws the stroke 0.262–0.338em into the glyph (centre
+     0.3em); the rule's centre is 0.5px left of the text edge. */
+  .portfolio-col-left .tree-marker {
+    transform: translateX(calc(-0.3em - 0.5px));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portfolio-grid > .portfolio-col-left {
+      animation: none;
+    }
   }
 
   .portfolio-grid > .portfolio-col-right {
@@ -410,8 +532,13 @@ body a > span.email-address {
     padding-top: 3rem;
     padding-left: var(--gutter);
     border-left: 1px solid #1f1f23;
+    border-image: var(--divider-line) 1;
     overflow-y: auto;
     overscroll-behavior: contain;
+    /* Notched rule flush against the titles' left edge, after the years. */
+    --title-rule: var(--divider-line);
+    background: var(--title-rule) no-repeat
+      calc(var(--gutter) + var(--title-x) - 1px) 0 / 1px 100%;
   }
 }
 

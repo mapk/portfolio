@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import NameWithBlob from "@/components/NameWithBlob";
 import ProjectPreview from "@/components/ProjectPreview";
 import type { Project } from "@/components/ProjectPreview";
@@ -235,7 +235,7 @@ const SOCIAL_LINKS = [
 
 /** Dim gutter glyph (tree branch, year) in a list row. */
 const Marker = ({ children }: { children: React.ReactNode }) => (
-  <span className="text-zinc-600" aria-hidden="true">
+  <span className="tree-marker text-zinc-600" aria-hidden="true">
     {children}
   </span>
 );
@@ -252,6 +252,7 @@ const PortfolioGrid = () => {
   }, []);
 
   const panelRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
 
   const handleOverlayClose = useCallback(() => {
     setSelectedId(null);
@@ -315,7 +316,7 @@ const PortfolioGrid = () => {
           type="button"
           data-project-button
           onClick={() => handleProjectClick(id)}
-          className={`grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-x-[1ch] text-left transition-colors ${
+          className={`grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-x-(--year-gap) text-left transition-colors ${
             isActive ? "text-[#eeff0d]" : "text-white hover:text-[#eeff0d]"
           }`}
           aria-label={`Preview ${title}`}
@@ -330,7 +331,9 @@ const PortfolioGrid = () => {
             </span>
           )}
           {/* Title and description share the second column (hanging indent). */}
-          <span className={`col-start-2 ${titleClassName}`}>{title}</span>
+          <span data-item-title className={`col-start-2 ${titleClassName}`}>
+            {title}
+          </span>
           <span
             className={`col-start-2 text-sm ${isActive ? "text-[#eeff0d]" : "text-zinc-400"}`}
           >
@@ -440,7 +443,7 @@ const PortfolioGrid = () => {
         >
           <section>
             <h2
-              className="glitch-in mb-[var(--baseline)] text-sm uppercase"
+              className="glitch-in mb-[var(--baseline)] pl-(--title-x) text-sm uppercase"
               style={nextLine()}
             >
               Projects
@@ -462,7 +465,7 @@ const PortfolioGrid = () => {
 
           <section className="mt-[calc(var(--baseline)*2)]">
             <h2
-              className="glitch-in mb-[var(--baseline)] text-sm uppercase"
+              className="glitch-in mb-[var(--baseline)] pl-(--title-x) text-sm uppercase"
               style={nextLine()}
             >
               Talks
@@ -517,9 +520,29 @@ const PortfolioGrid = () => {
               exit={{ opacity: 0 }}
             />
 
+            {/* Docked (split+): the panel's edge is drawn top to bottom in place
+                instead of sliding in with the panel. clip-path reveals it
+                without stretching the notches. */}
+            <motion.div
+              aria-hidden="true"
+              className="notched-rule pointer-events-none absolute inset-y-0 left-(--main-w) z-20 hidden w-px split:block"
+              initial={
+                reduceMotion
+                  ? false
+                  : { clipPath: "inset(0 0 100% 0)" }
+              }
+              animate={{ clipPath: "inset(0 0 0% 0)" }}
+              exit={
+                reduceMotion
+                  ? undefined
+                  : { clipPath: "inset(100% 0 0 0)" }
+              }
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            />
+
             <motion.div
               ref={panelRef}
-              className={`preview-overlay-panel pointer-events-auto relative z-10 flex h-full w-[min(90vw,810px)] split:w-[calc(100vw-var(--main-w))] flex-col overflow-y-auto overflow-x-clip bg-zinc-950 border-l border-[#1f1f23] p-6 pt-12 split:pl-[var(--gutter)] split:pr-0`}
+              className={`preview-overlay-panel pointer-events-auto relative z-10 flex h-full w-[min(90vw,810px)] split:w-[calc(100vw-var(--main-w))] flex-col overflow-y-auto overflow-x-clip bg-zinc-950 border-l border-[#1f1f23] notched-divider split:border-l-0 p-6 pt-12 split:pl-[var(--gutter)] split:pr-0`}
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
@@ -532,7 +555,7 @@ const PortfolioGrid = () => {
               <button
                 type="button"
                 onClick={handleOverlayClose}
-                className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center text-zinc-400 hover:text-white transition-colors split:hidden"
+                className="panel-close absolute right-4 top-4 flex h-8 w-8 items-center justify-center text-zinc-400 hover:text-white transition-colors split:hidden"
                 aria-label="Close preview"
                 tabIndex={0}
               >
