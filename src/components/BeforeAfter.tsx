@@ -56,7 +56,7 @@ const SideButton = ({
       </span>
       <span
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-px bg-[#eeff0d]"
+        className="caption-underline absolute inset-x-0 bottom-0 h-px bg-[#eeff0d]"
         style={{ clipPath, transition }}
       />
     </button>
