@@ -437,10 +437,7 @@ const PortfolioGrid = () => {
         </div>
 
         {/* Middle Column — Projects & Talks */}
-        <div
-          className="portfolio-col-right divider-in w-full min-w-0"
-          style={nextLine()}
-        >
+        <div className="portfolio-col-right w-full min-w-0">
           <section>
             <h2
               className="glitch-in mb-[var(--baseline)] pl-(--title-x) text-sm uppercase"

@@ -182,34 +182,6 @@ body a > span.email-address {
   background: var(--divider-line);
 }
 
-/* The column divider flickers on with the first line of its column. */
-/* --title-rule is only set at two columns; below that it falls back to none. */
-@keyframes divider-in {
-  0% {
-    border-image-source: none;
-    border-color: transparent;
-    background-image: none;
-  }
-  20% {
-    border-image-source: var(--divider-line);
-    background-image: var(--title-rule, none);
-  }
-  40% {
-    border-image-source: none;
-    border-color: transparent;
-    background-image: none;
-  }
-  60%,
-  100% {
-    border-image-source: var(--divider-line);
-    background-image: var(--title-rule, none);
-  }
-}
-
-.divider-in {
-  animation: divider-in 0.3s steps(1, end) both;
-  animation-delay: calc(var(--intro-delay) + var(--i, 0) * 30ms);
-}
 
 @keyframes intro-pulse {
   from {
@@ -299,7 +271,6 @@ body a > span.email-address {
 
 @media (prefers-reduced-motion: reduce) {
   .glitch-in,
-  .divider-in,
   .animate-intro-pulse::before,
   .crt {
     animation: none;
@@ -532,7 +503,8 @@ body a > span.email-address {
      The left column's scroll area reaches back over the page margin so the
      dot's intro pulse isn't clipped; its left rule is a background (it sits
      inside that padding), its right rule the border. On a scroll container both
-     stay put while the content scrolls. */
+     stay put while the content scrolls. All the rules are there from the first
+     paint; only the text glitches in. */
   .portfolio-grid > .portfolio-col-left {
     width: calc(100% + var(--gutter));
     margin-left: calc(-1 * var(--gutter));
@@ -541,11 +513,8 @@ body a > span.email-address {
     border-image: var(--divider-line) 1;
     overflow-y: auto;
     overscroll-behavior: contain;
-    --title-rule: var(--divider-line);
-    background: var(--title-rule) no-repeat calc(var(--gutter) - 1px) 0 / 1px
+    background: var(--divider-line) no-repeat calc(var(--gutter) - 1px) 0 / 1px
       100%;
-    animation: divider-in 0.3s steps(1, end) both;
-    animation-delay: var(--intro-delay);
   }
 
   /* Slide the tree glyphs (├─ └─) left so their vertical stroke sits on that
@@ -553,12 +522,6 @@ body a > span.email-address {
      0.3em); the rule's centre is 0.5px left of the text edge. */
   .portfolio-col-left .tree-marker {
     transform: translateX(calc(-0.3em - 0.5px));
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .portfolio-grid > .portfolio-col-left {
-      animation: none;
-    }
   }
 
   .portfolio-grid > .portfolio-col-right {
@@ -573,9 +536,8 @@ body a > span.email-address {
     border-image: var(--divider-line) 1;
     overflow-y: auto;
     overscroll-behavior: contain;
-    --title-rule: var(--divider-line);
-    background: var(--title-rule) no-repeat calc(var(--title-x) - 1px) 0 / 1px
-      100%;
+    background: var(--divider-line) no-repeat calc(var(--title-x) - 1px) 0 /
+      1px 100%;
   }
 }
 
