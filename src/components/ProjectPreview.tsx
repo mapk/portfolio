@@ -280,7 +280,7 @@ const ProjectPreview = ({ project }: ProjectPreviewProps) => {
         </div>
       </a>
 
-      <div className="max-w-[416px] pl-3 text-sm">
+      <div className="max-w-[416px] pl-3 split:pl-0 text-sm">
         <p
           className="glitch-in text-zinc-500"
           style={{ animationDelay: "0.4s" }}
@@ -302,7 +302,7 @@ const ProjectPreview = ({ project }: ProjectPreviewProps) => {
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="external-link inline-flex items-center gap-1 text-sm text-white hover:text-[#eeff0d] transition-colors w-fit pl-3"
+          className="external-link inline-flex items-center gap-1 text-sm text-white hover:text-[#eeff0d] transition-colors w-fit pl-3 split:pl-0"
           aria-label={`Visit ${project.title}`}
           tabIndex={0}
         >
