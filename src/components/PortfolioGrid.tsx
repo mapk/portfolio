@@ -316,7 +316,7 @@ const PortfolioGrid = () => {
           type="button"
           data-project-button
           onClick={() => handleProjectClick(id)}
-          className={`grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-x-(--year-gap) text-left transition-colors ${
+          className={`year-row w-full cursor-pointer text-left transition-colors ${
             isActive ? "text-[#eeff0d]" : "text-white hover:text-[#eeff0d]"
           }`}
           aria-label={`Preview ${title}`}
@@ -325,7 +325,7 @@ const PortfolioGrid = () => {
           {year && (
             <span
               data-no-scramble
-              className={`text-sm ${isActive ? "text-[#eeff0d]" : "text-zinc-400"}`}
+              className={`year-cell text-sm ${isActive ? "text-[#eeff0d]" : "text-zinc-400"}`}
             >
               {year}
             </span>
@@ -437,10 +437,7 @@ const PortfolioGrid = () => {
         </div>
 
         {/* Middle Column — Projects & Talks */}
-        <div
-          className="portfolio-col-right divider-in w-full min-w-0"
-          style={nextLine()}
-        >
+        <div className="portfolio-col-right w-full min-w-0">
           <section>
             <h2
               className="glitch-in mb-[var(--baseline)] pl-(--title-x) text-sm uppercase"
@@ -474,10 +471,10 @@ const PortfolioGrid = () => {
               {TALKS.map((talk) => (
                 <li
                   key={`${talk.year}-${talk.title}-${talk.url ?? ""}`}
-                  className="glitch-in list-row talk-row"
+                  className="glitch-in year-row"
                   style={nextLine()}
                 >
-                  <span>{talk.year}</span>
+                  <span className="year-cell">{talk.year}</span>
                   {talk.url ? (
                     <a
                       href={talk.url}
@@ -520,25 +517,32 @@ const PortfolioGrid = () => {
               exit={{ opacity: 0 }}
             />
 
-            {/* Docked (split+): the panel's edge is drawn top to bottom in place
-                instead of sliding in with the panel. clip-path reveals it
-                without stretching the notches. */}
-            <motion.div
-              aria-hidden="true"
-              className="notched-rule pointer-events-none absolute inset-y-0 left-(--main-w) z-20 hidden w-px split:block"
-              initial={
-                reduceMotion
-                  ? false
-                  : { clipPath: "inset(0 0 100% 0)" }
-              }
-              animate={{ clipPath: "inset(0 0 0% 0)" }}
-              exit={
-                reduceMotion
-                  ? undefined
-                  : { clipPath: "inset(100% 0 0 0)" }
-              }
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            />
+            {/* Docked (split+): the panel's edge rule, and the rule one gap in
+                along the media and text's left edge, are drawn top to bottom in
+                place instead of sliding in with the panel. clip-path reveals
+                them without stretching the notches. */}
+            {[
+              "left-(--main-w)",
+              "left-[calc(var(--main-w)+var(--gutter)-1px)]",
+            ].map((position) => (
+              <motion.div
+                key={position}
+                aria-hidden="true"
+                className={`notched-rule pointer-events-none absolute inset-y-0 ${position} z-20 hidden w-px split:block`}
+                initial={
+                  reduceMotion
+                    ? false
+                    : { clipPath: "inset(0 0 100% 0)" }
+                }
+                animate={{ clipPath: "inset(0 0 0% 0)" }}
+                exit={
+                  reduceMotion
+                    ? undefined
+                    : { clipPath: "inset(100% 0 0 0)" }
+                }
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              />
+            ))}
 
             <motion.div
               ref={panelRef}

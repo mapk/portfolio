@@ -219,7 +219,7 @@ export default function NameWithBlob({ nameStyle }: NameWithBlobProps) {
       {yellowOverlay}
       {dotsOverlay}
       <h1
-        className={`mb-[var(--baseline)] flex items-center text-lg leading-[var(--baseline)] font-medium tracking-tight uppercase text-white transition-all duration-300 ease-out sm:text-xl ${slotWidth === 0 ? "gap-0" : "gap-3"}`}
+        className={`mb-[var(--baseline)] flex items-center text-sm leading-[var(--baseline)] uppercase text-white transition-all duration-300 ease-out ${slotWidth === 0 ? "gap-0" : "gap-3"}`}
         onMouseEnter={handleNameMouseEnter}
         onMouseLeave={handleNameMouseLeave}
       >

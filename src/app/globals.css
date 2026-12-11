@@ -160,7 +160,8 @@ body a > span.email-address {
    Drawn with border-image so the notches stay put while the columns scroll. */
 :root {
   /* Second column: year (4 chars at text-sm; Berkeley Mono is 0.6em per char),
-     a 2-char gap, then titles. Headings and the title rule line up on --title-x. */
+     a 2-char gap, then titles. Headings line up on --title-x. At two columns
+     --title-x is also the gap between columns, with the years centred in it. */
   --year-gap: calc(2 * 0.6 * var(--text-sm));
   --title-x: calc(4 * 0.6 * var(--text-sm) + var(--year-gap));
   --notch: 0.625rem;
@@ -181,47 +182,6 @@ body a > span.email-address {
   background: var(--divider-line);
 }
 
-/* The column divider flickers on with the first line of its column. */
-/* --title-rule is only set at two columns; below that it falls back to none. */
-@keyframes divider-in {
-  0% {
-    border-image-source: none;
-    border-left-color: transparent;
-    background-image: none;
-  }
-  20% {
-    border-image-source: var(--divider-line);
-    background-image: var(--title-rule, none);
-  }
-  40% {
-    border-image-source: none;
-    border-left-color: transparent;
-    background-image: none;
-  }
-  60%,
-  100% {
-    border-image-source: var(--divider-line);
-    background-image: var(--title-rule, none);
-  }
-}
-
-/* Same flicker for the left column's background-drawn rule. */
-@keyframes rule-in {
-  0%,
-  40% {
-    background-image: none;
-  }
-  20%,
-  60%,
-  100% {
-    background-image: var(--divider-line);
-  }
-}
-
-.divider-in {
-  animation: divider-in 0.3s steps(1, end) both;
-  animation-delay: calc(var(--intro-delay) + var(--i, 0) * 30ms);
-}
 
 @keyframes intro-pulse {
   from {
@@ -261,9 +221,25 @@ body a > span.email-address {
   align-items: start;
 }
 
-/* Talks: same year-to-title gap as projects. */
-.list-row.talk-row {
+/* Project and talk rows: year, then title (and description) with a hanging
+   indent. At two columns the year gets the whole gap between the columns and
+   sits centred in it (see .portfolio-col-right). */
+.year-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   column-gap: var(--year-gap);
+  align-items: start;
+}
+
+@media (min-width: 48rem) {
+  .year-row {
+    grid-template-columns: var(--title-x) minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .year-row > .year-cell {
+    justify-self: center;
+  }
 }
 
 /* CRT: faint scanlines over everything; never blocks input. */
@@ -295,7 +271,6 @@ body a > span.email-address {
 
 @media (prefers-reduced-motion: reduce) {
   .glitch-in,
-  .divider-in,
   .animate-intro-pulse::before,
   .crt {
     animation: none;
@@ -436,7 +411,10 @@ body a > span.email-address {
 }
 
 /* Layout sizing.
-   --gutter: page margin and column gutter; shrinks with the viewport.
+   --gutter: page margin and column gutter; shrinks with the viewport. At two
+             columns it's fixed to --title-x, so the page margin, the gap
+             between the columns (where the years sit) and the gap before the
+             docked preview are all the same width.
    --peek:   minimum width kept free beside the content for the preview panel —
              half the 640px preview plus the panel's left gutter.
    --main-w: content width. From the `split` breakpoint (72rem) up, the preview
@@ -448,9 +426,24 @@ body a > span.email-address {
   --main-w: 64rem;
 }
 
+/* --col-w: width of each of the two columns (408px), line to line. They shrink
+   equally when the viewport is narrower. --main-w hugs the two columns and their
+   four gaps (margin, two in the middle, one after), so the docked preview's rule
+   is one gap past the right column. */
+@media (min-width: 48rem) {
+  :root {
+    --gutter: var(--title-x);
+    --col-w: 25.5rem;
+    --main-w: calc(2 * var(--col-w) + 4 * var(--gutter));
+  }
+}
+
 @media (min-width: 72rem) {
   :root {
-    --main-w: min(64rem, 100vw - var(--peek));
+    --main-w: min(
+      2 * var(--col-w) + 4 * var(--gutter),
+      100vw - var(--peek)
+    );
   }
 }
 
@@ -483,10 +476,17 @@ body a > span.email-address {
 
 /* Two columns side-by-side: gutters, border, independent scroll */
 @media (min-width: 48rem) {
-  /* The second column takes the width of its longest line, so project and talk
-     lines never wrap; the bio column gets the rest (never below 15rem). */
+  /* Two equal-width columns with two --gutter gaps between them, split by a
+     centre rule. The right column spans the second gap as well, so its years (which
+     live in that gap) scroll with it. */
   .portfolio-grid {
-    grid-template-columns: minmax(15rem, 1fr) minmax(0, max-content);
+    grid-template-columns:
+      minmax(0, var(--col-w)) var(--gutter) var(--gutter)
+      minmax(0, var(--col-w));
+  }
+
+  .portfolio-grid > .portfolio-col-right {
+    grid-column: 3 / 5;
   }
 
   .baseline-grid {
@@ -498,20 +498,23 @@ body a > span.email-address {
     height: 100%;
   }
 
-  /* Extra room on the left so the dot's intro pulse isn't clipped by the scroll area. */
+  /* Each column is boxed by two notched rules flush against its content: no
+     padding, just equal gaps (--gutter) before, between and after them.
+     The left column's scroll area reaches back over the page margin so the
+     dot's intro pulse isn't clipped; its left rule is a background (it sits
+     inside that padding), its right rule the border. On a scroll container both
+     stay put while the content scrolls. All the rules are there from the first
+     paint; only the text glitches in. */
   .portfolio-grid > .portfolio-col-left {
-    width: calc(100% + 1rem);
-    margin-left: -1rem;
-    padding-left: 1rem;
-    padding-right: var(--gutter);
+    width: calc(100% + var(--gutter));
+    margin-left: calc(-1 * var(--gutter));
+    padding-left: var(--gutter);
+    border-right: 1px solid #1f1f23;
+    border-image: var(--divider-line) 1;
     overflow-y: auto;
     overscroll-behavior: contain;
-    /* Notched rule flush against the text's left edge. A background (not a
-       border) so it can sit inside the padding; on a scroll container it stays
-       put while the content scrolls. */
-    background: var(--divider-line) no-repeat calc(1rem - 1px) 0 / 1px 100%;
-    animation: rule-in 0.3s steps(1, end) both;
-    animation-delay: var(--intro-delay);
+    background: var(--divider-line) no-repeat calc(var(--gutter) - 1px) 0 / 1px
+      100%;
   }
 
   /* Slide the tree glyphs (├─ └─) left so their vertical stroke sits on that
@@ -521,24 +524,20 @@ body a > span.email-address {
     transform: translateX(calc(-0.3em - 0.5px));
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .portfolio-grid > .portfolio-col-left {
-      animation: none;
-    }
-  }
-
   .portfolio-grid > .portfolio-col-right {
     margin-top: 0;
     padding-top: 3rem;
-    padding-left: var(--gutter);
+    /* Starts at the centre rule (its left border) between the two middle gaps;
+       its first --title-x is the second gap, where the years sit (they scroll
+       with their rows). The rule flush against the titles is a background, the
+       right rule the right border. */
     border-left: 1px solid #1f1f23;
+    border-right: 1px solid #1f1f23;
     border-image: var(--divider-line) 1;
     overflow-y: auto;
     overscroll-behavior: contain;
-    /* Notched rule flush against the titles' left edge, after the years. */
-    --title-rule: var(--divider-line);
-    background: var(--title-rule) no-repeat
-      calc(var(--gutter) + var(--title-x) - 1px) 0 / 1px 100%;
+    background: var(--divider-line) no-repeat calc(var(--title-x) - 1px) 0 /
+      1px 100%;
   }
 }
 
