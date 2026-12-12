@@ -11,6 +11,20 @@ import type { Story } from "@/components/StoryPreview";
 
 const PROJECTS: Project[] = [
   {
+    id: "he-will-teach-us",
+    title: "He will teach us",
+    status: "Live",
+    year: "2027",
+    role: "solo, design + build",
+    listDescription: "Scroll through Bible-based visual teachings.",
+    previewDescription:
+      "A growing library of Bible-based teaching shared as visual stories. Each teaching walks through concepts line upon line with infographics that communicate complex theology, geography, and hebraic world-views.",
+    url: "https://hewillteach.us/",
+    screenshot: "/screenshots/hewillteachus.mp4",
+    shadow: true,
+    aspect: "1654 / 1080",
+  },
+  {
     id: "data-backed-design",
     title: "Data Backed Design",
     status: "Live",
@@ -74,40 +88,16 @@ const PROJECTS: Project[] = [
     screenshot: "/screenshots/greens-mobile.jpg",
   },
   {
-    id: "yeshuas-purpose",
-    title: "Yeshua\u2019s Purpose",
-    status: "Live",
-    year: "2024",
-    role: "solo, design + build",
-    listDescription: "Follow a timeline about the promised Messiah.",
-    previewDescription:
-      "A narrative biblical timeline exploring the purpose of Yeshua as the Messiah who reunites a divided kingdom.",
-    url: "https://v0-yeshua-timeline.vercel.app/",
-    screenshot: "/screenshots/yeshua.jpg",
-  },
-  {
     id: "typefaces",
     title: "Typefaces",
     status: "Live",
     year: "2024",
     role: "solo, design + build",
-    listDescription: "Check out a few typefaces I designed.",
+    listDescription: "Try out a few typefaces I designed.",
     previewDescription:
       "A collection of custom-designed typefaces exploring geometric forms and modular letter construction.",
     url: "https://mapk.gumroad.com/",
     typeSpecimen: true,
-  },
-  {
-    id: "covenants",
-    title: "\u05D1\u05E8\u05D9\u05EA\u05D5\u05EA",
-    status: "Live",
-    year: "2020",
-    role: "solo, design + build",
-    listDescription: "Review covenant details throughout history.",
-    previewDescription:
-      "An interactive visualization mapping the covenants throughout biblical history, showing how they build upon each other.",
-    url: "https://codepen.io/mapk/full/VwKeqeB",
-    screenshot: "/screenshots/covenants.jpg",
   },
 ];
 
