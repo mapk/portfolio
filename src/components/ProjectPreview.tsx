@@ -8,9 +8,9 @@ import { GLYPHS } from "@/components/GlitchScramble";
 type Project = {
   id: string;
   title: string;
-  /** e.g. "Live". Shown with year and role on one meta line in the preview. */
+  /** e.g. "Live". Shown before role on the preview's meta line when there is no year. */
   status: string;
-  /** Launch year, shown as "Launched YYYY" in place of status; omit to show status. */
+  /** Launch year, shown in the gutter beside the meta line in place of status. */
   year?: string;
   /** Who made it, e.g. "solo, design + build". */
   role: string;
@@ -217,9 +217,10 @@ const ProjectPreview = ({ project }: ProjectPreviewProps) => {
   const textRef = useRef<HTMLParagraphElement>(null);
   const [shotHeight, setShotHeight] = useState<number>();
 
-  // "Launched 2026 · solo, design + build", or "Live · …" with no year
-  const status = project.year ? `Launched ${project.year}` : project.status;
-  const meta = `${status} · ${project.role}`;
+  // The year sits in the gutter, so the line is just the role; "Live · …" with no year
+  const meta = project.year
+    ? project.role
+    : `${project.status} · ${project.role}`;
 
   // Round the screenshot's block up to whole baselines so the text below stays on the grid
   useEffect(() => {
@@ -289,7 +290,19 @@ const ProjectPreview = ({ project }: ProjectPreviewProps) => {
         <div style={{ height: shotHeight }}>{media}</div>
       )}
 
-      <div className="max-w-[416px] pl-3 split:pl-0 text-sm">
+      {/* Docked, the year is centred in the gap between the panel's two rules, as in
+          the project list. In the slide-over it sits left, with the text indented. */}
+      <div className="relative max-w-[calc(416px+var(--title-x))] split:max-w-[416px] pl-(--title-x) split:pl-0 text-sm">
+        {project.year && (
+          <div className="absolute top-0 left-0 split:left-auto split:right-full split:w-(--gutter) split:text-center">
+            <p
+              className="glitch-in text-zinc-400"
+              style={{ animationDelay: "0.4s" }}
+            >
+              {project.year}
+            </p>
+          </div>
+        )}
         <p
           className="glitch-in text-zinc-500"
           style={{ animationDelay: "0.4s" }}
@@ -312,7 +325,7 @@ const ProjectPreview = ({ project }: ProjectPreviewProps) => {
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="external-link inline-flex items-center gap-1 text-sm text-white hover:text-[#eeff0d] transition-colors w-fit pl-3 split:pl-0"
+            className="external-link inline-flex items-center gap-1 text-sm text-white hover:text-[#eeff0d] transition-colors w-fit pl-(--title-x) split:pl-0"
             aria-label={`Visit ${project.title}`}
             tabIndex={0}
           >
