@@ -16,7 +16,8 @@ type Project = {
   role: string;
   listDescription: string;
   previewDescription: string;
-  url: string;
+  /** Omit for private projects: the media is not a link and there is no visit link. */
+  url?: string;
   screenshot?: string;
   /** Render the live typeface specimen instead of a screenshot. */
   typeSpecimen?: boolean;
@@ -234,6 +235,33 @@ const ProjectPreview = ({ project }: ProjectPreviewProps) => {
     return () => observer.disconnect();
   }, []);
 
+  const media = (
+    <div
+      ref={shotRef}
+      className={`w-[min(640px,150%)] split:w-[clamp(640px,calc(100vw-800px),1280px)] max-w-none overflow-hidden rounded-[4px]${project.shadow ? " shadow-[0_24px_64px_rgba(0,0,0,0.95)]" : ""}`}
+    >
+      {project.typeSpecimen ? (
+        <TypeSpecimen />
+      ) : project.screenshot && /\.(mp4|webm)$/i.test(project.screenshot) ? (
+        <VideoWithLoader
+          key={project.screenshot}
+          src={project.screenshot}
+          title={project.title}
+          aspect={project.aspect ?? "1656 / 1080"}
+        />
+      ) : (
+        <motion.img
+          src={project.screenshot}
+          alt={`Screenshot of ${project.title}`}
+          className="block w-full h-auto"
+          initial={{ opacity: 0, filter: "grayscale(1) blur(6px)" }}
+          animate={{ opacity: 1, filter: "grayscale(0) blur(0px)" }}
+          transition={{ duration: 0.7, ease: EASE }}
+        />
+      )}
+    </div>
+  );
+
   return (
     <motion.div
       key={project.id}
@@ -246,39 +274,20 @@ const ProjectPreview = ({ project }: ProjectPreviewProps) => {
       }}
       className="flex flex-col gap-[var(--baseline)]"
     >
-      <a
-        href={project.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Visit ${project.title}`}
-        tabIndex={0}
-        style={{ height: shotHeight }}
-      >
-        <div
-          ref={shotRef}
-          className={`w-[min(640px,150%)] split:w-[clamp(640px,calc(100vw-800px),1280px)] max-w-none overflow-hidden rounded-[4px]${project.shadow ? " shadow-[0_24px_64px_rgba(0,0,0,0.95)]" : ""}`}
+      {project.url ? (
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${project.title}`}
+          tabIndex={0}
+          style={{ height: shotHeight }}
         >
-          {project.typeSpecimen ? (
-            <TypeSpecimen />
-          ) : project.screenshot && /\.(mp4|webm)$/i.test(project.screenshot) ? (
-            <VideoWithLoader
-              key={project.screenshot}
-              src={project.screenshot}
-              title={project.title}
-              aspect={project.aspect ?? "1656 / 1080"}
-            />
-          ) : (
-            <motion.img
-              src={project.screenshot}
-              alt={`Screenshot of ${project.title}`}
-              className="block w-full h-auto"
-              initial={{ opacity: 0, filter: "grayscale(1) blur(6px)" }}
-              animate={{ opacity: 1, filter: "grayscale(0) blur(0px)" }}
-              transition={{ duration: 0.7, ease: EASE }}
-            />
-          )}
-        </div>
-      </a>
+          {media}
+        </a>
+      ) : (
+        <div style={{ height: shotHeight }}>{media}</div>
+      )}
 
       <div className="max-w-[416px] pl-3 split:pl-0 text-sm">
         <p
@@ -297,18 +306,20 @@ const ProjectPreview = ({ project }: ProjectPreviewProps) => {
       </div>
 
       {/* Wrapper carries the intro glitch so the link's hover glitch doesn't replace (and replay) it. */}
-      <div className="glitch-in" style={{ animationDelay: "0.5s" }}>
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="external-link inline-flex items-center gap-1 text-sm text-white hover:text-[#eeff0d] transition-colors w-fit pl-3 split:pl-0"
-          aria-label={`Visit ${project.title}`}
-          tabIndex={0}
-        >
-          Visit {project.title}
-        </a>
-      </div>
+      {project.url && (
+        <div className="glitch-in" style={{ animationDelay: "0.5s" }}>
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="external-link inline-flex items-center gap-1 text-sm text-white hover:text-[#eeff0d] transition-colors w-fit pl-3 split:pl-0"
+            aria-label={`Visit ${project.title}`}
+            tabIndex={0}
+          >
+            Visit {project.title}
+          </a>
+        </div>
+      )}
     </motion.div>
   );
 };
