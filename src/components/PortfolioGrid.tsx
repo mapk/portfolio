@@ -64,6 +64,19 @@ const PROJECTS: Project[] = [
     shadow: true,
   },
   {
+    id: "molokan-timeline",
+    title: "Molokan Timeline",
+    status: "Private",
+    year: "2025",
+    role: "solo, design + build",
+    listDescription: "Step through the history of the Molokans.",
+    previewDescription:
+      "An offline desktop app for Mac and Windows, built for my religious community. Step around a circular timeline of Molokan history, from the 1550s to today, and open each entry for its story, photos, and documents.",
+    screenshot: "/screenshots/molokan-timeline.mp4",
+    shadow: true,
+    aspect: "1654 / 1080",
+  },
+  {
     id: "word-upon-word",
     title: "Word Upon Word",
     status: "Live",
