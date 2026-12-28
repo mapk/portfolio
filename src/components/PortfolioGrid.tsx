@@ -25,6 +25,19 @@ const PROJECTS: Project[] = [
     aspect: "1654 / 1080",
   },
   {
+    id: "family-tree",
+    title: "Family Tree",
+    status: "Private",
+    year: "2026",
+    role: "solo, design + build",
+    listDescription: "Explore generations of family history.",
+    previewDescription:
+      "A private, local app shared only with family. Browse ancestors as a fan or tree, look through old photos and records, follow family stories along a timeline, and see the places they lived on a map.",
+    screenshot: "/screenshots/family-tree.mp4",
+    shadow: true,
+    aspect: "1654 / 1080",
+  },
+  {
     id: "data-backed-design",
     title: "Data Backed Design",
     status: "Live",
