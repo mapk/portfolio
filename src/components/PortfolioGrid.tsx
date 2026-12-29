@@ -249,13 +249,6 @@ const SOCIAL_LINKS = [
   { label: "ADPList", url: "https://adplist.org/mentors/mark-uraine" },
 ];
 
-/** Dim gutter glyph (tree branch, year) in a list row. */
-const Marker = ({ children }: { children: React.ReactNode }) => (
-  <span className="tree-marker text-zinc-600" aria-hidden="true">
-    {children}
-  </span>
-);
-
 const PortfolioGrid = () => {
   // One preview at a time: a project or a leadership story.
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -413,13 +406,12 @@ const PortfolioGrid = () => {
 
           <section>
             <ul className="text-sm">
-              {SOCIAL_LINKS.map((link, i) => (
+              {SOCIAL_LINKS.map((link) => (
                 <li
                   key={link.url}
-                  className="glitch-in list-row"
+                  className="glitch-in flex"
                   style={nextLine()}
                 >
-                  <Marker>{i === SOCIAL_LINKS.length - 1 ? "└─" : "├─"}</Marker>
                   {link.url.startsWith("mailto:") ? (
                     // Shows the label; on hover/focus swaps to the address.
                     // GlitchScramble scrambles the link's visible text on
