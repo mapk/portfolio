@@ -156,7 +156,7 @@ body a > span.email-address {
 /* Scrambled-glyph colours live in GlitchScramble.tsx (::highlight won't parse here). */
 
 /* Vertical dividers: a #1f1f23 line with a short notch at the top and bottom of
-   the viewport, the same 1px weight and zinc-600 as the tree glyphs (├─ └─).
+   the viewport, 1px and zinc-600.
    Drawn with border-image so the notches stay put while the columns scroll. */
 :root {
   /* Second column: year (4 chars at text-sm; Berkeley Mono is 0.6em per char),
@@ -213,7 +213,7 @@ body a > span.email-address {
 
 /* ── Terminal look ─────────────────────────────────────────────────────── */
 
-/* List row: dim gutter glyph (├─, year) + content with a hanging indent. */
+/* List row: dim gutter glyph (└─) + content with a hanging indent. */
 .list-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -515,13 +515,6 @@ body a > span.email-address {
     overscroll-behavior: contain;
     background: var(--divider-line) no-repeat calc(var(--gutter) - 1px) 0 / 1px
       100%;
-  }
-
-  /* Slide the tree glyphs (├─ └─) left so their vertical stroke sits on that
-     rule: Berkeley Mono draws the stroke 0.262–0.338em into the glyph (centre
-     0.3em); the rule's centre is 0.5px left of the text edge. */
-  .portfolio-col-left .tree-marker {
-    transform: translateX(calc(-0.3em - 0.5px));
   }
 
   .portfolio-grid > .portfolio-col-right {
