@@ -13,6 +13,23 @@
   --text-2xl: 1.4375rem;
   --text-3xl: 1.8125rem;
 
+  /* Deep green-black page background, and the surfaces that sit on it
+     (deep: a shade darker than the page, for the type specimen). */
+  --color-ground: #030f09;
+  --color-ground-deep: #010704;
+  --color-ground-media: #05130c;
+  --color-ground-card: #081a12;
+  --color-ground-line: #15291f;
+
+  /* Text grays: Tailwind's zinc steps with a slight green tinge, at about the
+     same brightness. */
+  --color-zinc-200: #e0e7e2;
+  --color-zinc-300: #cfd8d2;
+  --color-zinc-400: #9ba7a0;
+  --color-zinc-500: #6b776f;
+  --color-zinc-600: #4d5850;
+  --color-zinc-700: #3a443e;
+
   /* Preview panel docks beside the content from here up; below, it slides over. */
   --breakpoint-split: 72rem;
 }
@@ -29,7 +46,7 @@ body a {
 }
 
 body a:hover {
-  color: #eeff0d;
+  color: #d8e04e;
 }
 
 /* Outbound links: reveal trailing arrow on hover/focus. The arrow is overlaid
@@ -63,7 +80,7 @@ body a.external-link:focus-visible::after {
 }
 
 body a > span {
-  color: #a1a1aa;
+  color: #9ba7a0;
 }
 
 /* Email link: label takes the link colour (white, yellow on hover); the
@@ -80,21 +97,21 @@ body a > span.email-address {
 
 /* Text selection: yellow highlight, dark gray text (matches link hover accent) */
 ::selection {
-  background-color: #eeff0d;
+  background-color: #d8e04e;
   color: #1f1f23;
 }
 ::-moz-selection {
-  background-color: #eeff0d;
+  background-color: #d8e04e;
   color: #1f1f23;
 }
 
 .yellow-bg-active ::selection {
   background-color: #1f1f23;
-  color: #eeff0d;
+  color: #d8e04e;
 }
 .yellow-bg-active ::-moz-selection {
   background-color: #1f1f23;
-  color: #eeff0d;
+  color: #d8e04e;
 }
 
 @keyframes glitch-in {
@@ -107,19 +124,19 @@ body a > span.email-address {
     opacity: 1;
     transform: translateX(3px);
     clip-path: inset(40% 0 15% 0);
-    text-shadow: 4px 1px #eeff0d;
+    text-shadow: 4px 1px #d8e04e;
   }
   40% {
     opacity: 0.35;
     transform: translateX(-2px);
     clip-path: inset(10% 0 50% 0);
-    text-shadow: -3px 0 rgb(238 255 13 / 0.6);
+    text-shadow: -3px 0 rgb(216 224 78 / 0.6);
   }
   60% {
     opacity: 1;
     transform: translateX(1px);
     clip-path: inset(55% 0 0 0);
-    text-shadow: 2px 1px #eeff0d;
+    text-shadow: 2px 1px #d8e04e;
   }
   80% {
     opacity: 1;
@@ -155,7 +172,7 @@ body a > span.email-address {
 
 /* Scrambled-glyph colours live in GlitchScramble.tsx (::highlight won't parse here). */
 
-/* Vertical dividers: a #1f1f23 line with a short notch at the top and bottom of
+/* Vertical dividers: a #15291f line with a short notch at the top and bottom of
    the viewport, 1px and zinc-600.
    Drawn with border-image so the notches stay put while the columns scroll. */
 :root {
@@ -167,9 +184,9 @@ body a > span.email-address {
   --notch: 0.625rem;
   --divider-line: linear-gradient(
     to bottom,
-    #52525b 0 var(--notch),
-    #1f1f23 var(--notch) calc(100% - var(--notch)),
-    #52525b calc(100% - var(--notch))
+    #4d5850 0 var(--notch),
+    #15291f var(--notch) calc(100% - var(--notch)),
+    #4d5850 calc(100% - var(--notch))
   );
 }
 
@@ -206,7 +223,7 @@ body a > span.email-address {
   inset: 0;
   z-index: -1;
   border-radius: 9999px;
-  background: #eeff0d;
+  background: #d8e04e;
   opacity: 0;
   animation: intro-pulse 0.8s ease-out 1.4s forwards;
 }
@@ -356,13 +373,13 @@ body a > span.email-address {
   [data-project-button][aria-pressed="true"]:not(:has([data-item-title])) {
   justify-self: start;
   background-color: #1f1f23;
-  color: #eeff0d !important;
+  color: #d8e04e !important;
 }
 /* Preview panel on the yellow flood. Docked (split+) it's see-through so the
    flood's expanding circle shows through it; as a slide-over it's solid yellow
    so the page underneath doesn't show. Media frames stay dark like screens. */
 .yellow-bg-active .preview-overlay-panel {
-  background-color: #eeff0d;
+  background-color: #d8e04e;
 }
 @media (min-width: 72rem) {
   .yellow-bg-active .preview-overlay-panel {
@@ -509,7 +526,7 @@ body a > span.email-address {
     width: calc(100% + var(--gutter));
     margin-left: calc(-1 * var(--gutter));
     padding-left: var(--gutter);
-    border-right: 1px solid #1f1f23;
+    border-right: 1px solid #15291f;
     border-image: var(--divider-line) 1;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -524,8 +541,8 @@ body a > span.email-address {
        its first --title-x is the second gap, where the years sit (they scroll
        with their rows). The rule flush against the titles is a background, the
        right rule the right border. */
-    border-left: 1px solid #1f1f23;
-    border-right: 1px solid #1f1f23;
+    border-left: 1px solid #15291f;
+    border-right: 1px solid #15291f;
     border-image: var(--divider-line) 1;
     overflow-y: auto;
     overscroll-behavior: contain;

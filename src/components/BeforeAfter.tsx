@@ -56,7 +56,7 @@ const SideButton = ({
       </span>
       <span
         aria-hidden="true"
-        className="caption-underline absolute inset-x-0 bottom-0 h-px bg-[#eeff0d]"
+        className="caption-underline absolute inset-x-0 bottom-0 h-px bg-[#d8e04e]"
         style={{ clipPath, transition }}
       />
     </button>
@@ -124,7 +124,7 @@ const BeforeAfter = ({
     <figure className="flex flex-col gap-[var(--baseline)]">
       <div
         ref={frameRef}
-        className={`relative w-full select-none overflow-hidden rounded-[4px] bg-[#0a0a0b] ${
+        className={`relative w-full select-none overflow-hidden rounded-[4px] bg-ground-media ${
           dragging ? "cursor-grabbing" : "cursor-ew-resize"
         }`}
         style={{ aspectRatio: aspect, touchAction: "pan-y" }}
@@ -158,14 +158,14 @@ const BeforeAfter = ({
 
         {/* Corner tags fade out as their side is covered. */}
         <span
-          className="pointer-events-none absolute left-2 top-2 bg-zinc-950/85 px-1.5 text-xs uppercase tracking-widest text-zinc-300 transition-opacity"
+          className="pointer-events-none absolute left-2 top-2 bg-ground/85 px-1.5 text-xs uppercase tracking-widest text-zinc-300 transition-opacity"
           style={{ opacity: pos < 12 ? 0 : 1 }}
           aria-hidden="true"
         >
           Before
         </span>
         <span
-          className="pointer-events-none absolute right-2 top-2 bg-zinc-950/85 px-1.5 text-xs uppercase tracking-widest text-zinc-300 transition-opacity"
+          className="pointer-events-none absolute right-2 top-2 bg-ground/85 px-1.5 text-xs uppercase tracking-widest text-zinc-300 transition-opacity"
           style={{ opacity: pos > 88 ? 0 : 1 }}
           aria-hidden="true"
         >
@@ -180,7 +180,7 @@ const BeforeAfter = ({
             transition: ease("left"),
           }}
         >
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-[2px] -translate-x-1/2 bg-[#eeff0d]" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-[2px] -translate-x-1/2 bg-[#d8e04e]" />
           <button
             type="button"
             role="slider"
@@ -190,7 +190,7 @@ const BeforeAfter = ({
             aria-valuenow={rounded}
             aria-valuetext={`${rounded}% before, ${100 - rounded}% after`}
             onKeyDown={handleKeyDown}
-            className="absolute left-0 top-1/2 flex h-8 -translate-x-1/2 -translate-y-1/2 items-center gap-0.5 border border-[#eeff0d] bg-zinc-950 px-1.5 text-xs text-[#eeff0d] outline-offset-2"
+            className="absolute left-0 top-1/2 flex h-8 -translate-x-1/2 -translate-y-1/2 items-center gap-0.5 border border-[#d8e04e] bg-ground px-1.5 text-xs text-[#d8e04e] outline-offset-2"
           >
             <span aria-hidden="true">◂</span>
             <span aria-hidden="true">▸</span>

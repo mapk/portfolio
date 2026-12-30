@@ -237,8 +237,8 @@ export default function GlitchScramble() {
   // Lives here, not globals.css: Turbopack's CSS parser rejects ::highlight().
   return (
     <style>{`
-      ::highlight(glitch-accent) { color: #eeff0d; }
-      ::highlight(glitch-dim) { color: #52525b; }
+      ::highlight(glitch-accent) { color: #d8e04e; }
+      ::highlight(glitch-dim) { color: #4d5850; }
       ::highlight(glitch-bright) { color: #fff; }
       ::highlight(glitch-gap) { color: transparent; }
     `}</style>

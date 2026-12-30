@@ -77,7 +77,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${berkeleyMono.variable} ${robotoMono.variable} ${cyberPlate.variable} ${fatPixel.variable} ${level.variable} ${shashki.variable} font-mono antialiased bg-zinc-950 text-zinc-400`}
+        className={`${berkeleyMono.variable} ${robotoMono.variable} ${cyberPlate.variable} ${fatPixel.variable} ${level.variable} ${shashki.variable} font-mono antialiased bg-ground text-zinc-400`}
       >
         {children}
         <div className="crt" aria-hidden="true" />

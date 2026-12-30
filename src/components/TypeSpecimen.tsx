@@ -76,7 +76,7 @@ const TIMELINE = (() => {
 
 const TypeSpecimen = () => (
   // The card is the size container; padding lives on the child so cqw resolves against the card.
-  <div className="@container rounded-[4px] bg-[#1b1b1b]">
+  <div className="@container rounded-[4px] bg-ground-deep">
     <div className="flex flex-col gap-[3.5cqw] px-[5.6cqw] py-[5cqw]">
       {TIMELINE.map(({ specimen, titleDelay, rows }) => (
         <div key={specimen.name}>
