@@ -121,7 +121,7 @@ export default function NameWithBlob({ nameStyle }: NameWithBlobProps) {
       return () => document.getElementById(styleId)?.remove();
     }
 
-    fetch("/blob-cursor.png")
+    fetch("/dot-cursor.png")
       .then((res) => res.blob())
       .then((blob) => {
         const reader = new FileReader();
@@ -131,7 +131,7 @@ export default function NameWithBlob({ nameStyle }: NameWithBlobProps) {
         reader.readAsDataURL(blob);
       })
       .catch(() => {
-        applyCursor("/blob-cursor.png");
+        applyCursor("/dot-cursor.png");
       });
 
     return () => {
@@ -170,7 +170,7 @@ export default function NameWithBlob({ nameStyle }: NameWithBlobProps) {
         aria-hidden
       >
         <div
-          className="absolute animate-expand-from-point rounded-full bg-[#EEFF0D]"
+          className="absolute animate-expand-from-point rounded-full bg-[#d8e04e]"
           style={{
             left: yellowOrigin.x,
             top: yellowOrigin.y,
@@ -202,7 +202,7 @@ export default function NameWithBlob({ nameStyle }: NameWithBlobProps) {
             }}
           >
             <Image
-              src="/blob.png"
+              src="/dot.png"
               alt=""
               width={DOT_SIZE}
               height={DOT_SIZE}
@@ -237,7 +237,7 @@ export default function NameWithBlob({ nameStyle }: NameWithBlobProps) {
             aria-label="Use blob as cursor"
           >
             <Image
-              src="/blob.png"
+              src="/dot.png"
               alt=""
               width={DOT_SIZE}
               height={DOT_SIZE}
@@ -254,7 +254,7 @@ export default function NameWithBlob({ nameStyle }: NameWithBlobProps) {
           >
             <div className="relative size-3 shrink-0">
               <Image
-                src="/blob.png"
+                src="/dot.png"
                 alt=""
                 width={DOT_SIZE}
                 height={DOT_SIZE}

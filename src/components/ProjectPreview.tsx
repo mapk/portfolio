@@ -65,7 +65,7 @@ const ScrambleLabel = ({ text, animate }: { text: string; animate: boolean }) =>
           key={i}
           className={
             g.tone === "accent"
-              ? "text-[#eeff0d]"
+              ? "text-[#d8e04e]"
               : g.tone === "dim"
                 ? "text-zinc-700"
                 : undefined
@@ -118,7 +118,7 @@ const AsciiLoader = ({
       [
       {Array.from({ length: LOADER_CELLS }, (_, i) =>
         isFilled(i) ? (
-          <span key={i} className="text-[#eeff0d]">
+          <span key={i} className="text-[#d8e04e]">
             █
           </span>
         ) : (
@@ -160,7 +160,7 @@ const VideoWithLoader = ({ src, title, aspect }: VideoWithLoaderProps) => {
 
   return (
     <div
-      className="relative w-full bg-[#0a0a0b]"
+      className="relative w-full bg-ground-media"
       style={{ aspectRatio: aspect }}
     >
       <motion.video
@@ -189,7 +189,7 @@ const VideoWithLoader = ({ src, title, aspect }: VideoWithLoaderProps) => {
             key="loader"
             role="status"
             aria-label={errored ? `${title} video unavailable` : `Loading ${title} video`}
-            className="absolute inset-0 grid place-items-center rounded-[4px] border border-[#1f1f23]"
+            className="absolute inset-0 grid place-items-center"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -325,7 +325,7 @@ const ProjectPreview = ({ project }: ProjectPreviewProps) => {
             href={project.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="external-link inline-flex items-center gap-1 text-sm text-white hover:text-[#eeff0d] transition-colors w-fit pl-(--title-x) split:pl-0"
+            className="external-link inline-flex items-center gap-1 text-sm text-white hover:text-[#d8e04e] transition-colors w-fit pl-(--title-x) split:pl-0"
             aria-label={`Visit ${project.title}`}
             tabIndex={0}
           >

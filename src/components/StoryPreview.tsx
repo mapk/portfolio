@@ -89,7 +89,7 @@ const StoryPreview = ({ story }: { story: Story }) => (
         <img
           src={story.image.src}
           alt={story.image.alt}
-          className="block w-full rounded-[4px] bg-[#0a0a0b]"
+          className="block w-full rounded-[4px] bg-ground-media"
           style={{ aspectRatio: story.image.aspect }}
         />
       </motion.div>
@@ -103,7 +103,7 @@ const StoryPreview = ({ story }: { story: Story }) => (
           {story.stats.map((s, i) => (
             <li
               key={s.value}
-              className="stat-card glitch-in flex flex-col rounded-[4px] border border-[#1f1f23] bg-[#111113] px-3 py-[calc(var(--baseline)-1px)]"
+              className="stat-card glitch-in flex flex-col rounded-[4px] border border-ground-line bg-ground-card px-3 py-[calc(var(--baseline)-1px)]"
               style={delay(0.4 + i * 0.05)}
             >
               <div className="text-2xl leading-[calc(var(--baseline)*2)] text-white">
@@ -131,7 +131,7 @@ const StoryPreview = ({ story }: { story: Story }) => (
         href={story.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="external-link w-fit text-sm text-white transition-colors hover:text-[#eeff0d]"
+        className="external-link w-fit text-sm text-white transition-colors hover:text-[#d8e04e]"
       >
         Visit {story.title}
       </a>

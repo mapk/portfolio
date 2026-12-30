@@ -20,7 +20,7 @@ const PROJECTS: Project[] = [
     previewDescription:
       "A growing library of Bible-based teaching shared as visual stories. Each teaching walks through concepts line upon line with infographics that communicate complex theology, geography, and hebraic world-views.",
     url: "https://hewillteach.us/",
-    screenshot: "/screenshots/hewillteachus.mp4",
+    screenshot: "/screenshots/hewillteach-green.mp4",
     shadow: true,
     aspect: "1654 / 1080",
   },
@@ -33,7 +33,7 @@ const PROJECTS: Project[] = [
     listDescription: "Explore generations of family history.",
     previewDescription:
       "A private, local app shared only with family. Browse ancestors as a fan or tree, look through old photos and records, follow family stories along a timeline, and see the places they lived on a map.",
-    screenshot: "/screenshots/family-tree.mp4",
+    screenshot: "/screenshots/family-tree-green.mp4",
     shadow: true,
     aspect: "1654 / 1080",
   },
@@ -47,7 +47,7 @@ const PROJECTS: Project[] = [
     previewDescription:
       "Ask a UI/UX or design-process question. Get one clear direction, the reasoning, cited evidence from named companies, and the tradeoffs.",
     url: "https://databacked.design/",
-    screenshot: "/screenshots/databacked-studio-blk.mp4",
+    screenshot: "/screenshots/databacked-green.mp4",
     shadow: true,
   },
   {
@@ -60,7 +60,7 @@ const PROJECTS: Project[] = [
     previewDescription:
       "Collecting early product feedback from real users is difficult. Planning time with customers that already have busy schedules often leads to no-shows, rescheduling, and time lost. Reactions helps get early feature designs in front of users from within your product.",
     url: "https://getreactions.app/",
-    screenshot: "/screenshots/reactions-studio-blk.mp4",
+    screenshot: "/screenshots/reactions-green.mp4",
     shadow: true,
   },
   {
@@ -72,7 +72,7 @@ const PROJECTS: Project[] = [
     listDescription: "Step through the history of the Molokans.",
     previewDescription:
       "An offline desktop app for Mac and Windows, built for my religious community. Step around a circular timeline of Molokan history, from the 1550s to today, and open each entry for its story, photos, and documents.",
-    screenshot: "/screenshots/molokan-timeline.mp4",
+    screenshot: "/screenshots/molokan-timeline-green.mp4",
     shadow: true,
     aspect: "1654 / 1080",
   },
@@ -86,7 +86,7 @@ const PROJECTS: Project[] = [
     previewDescription:
       "An interactive language learning app that teaches Russian through comprehensible input, with inline word definitions and pronunciation guides.",
     url: "https://worduponword.app/",
-    screenshot: "/screenshots/word-mobile.jpg",
+    screenshot: "/screenshots/word-mobile.webp",
   },
   {
     id: "tolkovanye",
@@ -98,7 +98,7 @@ const PROJECTS: Project[] = [
     previewDescription:
       "A commentary platform for Bible chapters, offering deeper insights into Scripture through the perspective of the original Hebrew authors.",
     url: "https://tolkovanye.netlify.app/",
-    screenshot: "/screenshots/tolkovanye-studio-blk.mp4",
+    screenshot: "/screenshots/tolkovanye-green.mp4",
     shadow: true,
   },
   {
@@ -111,7 +111,7 @@ const PROJECTS: Project[] = [
     previewDescription:
       "A nutrition tracking app that encourages a balanced diet by categorizing food by color for a more intuitive approach to healthy eating.",
     url: "https://eatyourgreens.app/",
-    screenshot: "/screenshots/greens-mobile.jpg",
+    screenshot: "/screenshots/greens-mobile.webp",
   },
   {
     id: "typefaces",
@@ -302,7 +302,7 @@ const PortfolioGrid = () => {
         onClick={() => handleProjectClick(id)}
         aria-pressed={isActive}
         className={`cursor-pointer transition-colors ${
-          isActive ? "text-[#eeff0d]" : "text-white hover:text-[#eeff0d]"
+          isActive ? "text-[#d8e04e]" : "text-white hover:text-[#d8e04e]"
         }`}
       >
         {text}
@@ -326,7 +326,7 @@ const PortfolioGrid = () => {
           data-project-button
           onClick={() => handleProjectClick(id)}
           className={`year-row w-full cursor-pointer text-left transition-colors ${
-            isActive ? "text-[#eeff0d]" : "text-white hover:text-[#eeff0d]"
+            isActive ? "text-[#d8e04e]" : "text-white hover:text-[#d8e04e]"
           }`}
           aria-label={`Preview ${title}`}
           aria-pressed={isActive}
@@ -334,7 +334,7 @@ const PortfolioGrid = () => {
           {year && (
             <span
               data-no-scramble
-              className={`year-cell text-sm ${isActive ? "text-[#eeff0d]" : "text-zinc-400"}`}
+              className={`year-cell text-sm ${isActive ? "text-[#d8e04e]" : "text-zinc-400"}`}
             >
               {year}
             </span>
@@ -344,7 +344,7 @@ const PortfolioGrid = () => {
             {title}
           </span>
           <span
-            className={`col-start-2 text-sm ${isActive ? "text-[#eeff0d]" : "text-zinc-400"}`}
+            className={`col-start-2 text-sm ${isActive ? "text-[#d8e04e]" : "text-zinc-400"}`}
           >
             {description}
           </span>
@@ -554,7 +554,7 @@ const PortfolioGrid = () => {
 
             <motion.div
               ref={panelRef}
-              className={`preview-overlay-panel pointer-events-auto relative z-10 flex h-full w-[min(90vw,810px)] split:w-[calc(100vw-var(--main-w))] flex-col overflow-y-auto overflow-x-clip bg-zinc-950 border-l border-[#1f1f23] notched-divider split:border-l-0 p-6 pt-12 split:pl-[var(--gutter)] split:pr-0`}
+              className={`preview-overlay-panel pointer-events-auto relative z-10 flex h-full w-[min(90vw,810px)] split:w-[calc(100vw-var(--main-w))] flex-col overflow-y-auto overflow-x-clip bg-ground border-l border-ground-line notched-divider split:border-l-0 p-6 pt-12 split:pl-[var(--gutter)] split:pr-0`}
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
