@@ -21,6 +21,15 @@
   --color-ground-card: #081a12;
   --color-ground-line: #15291f;
 
+  /* Text grays: Tailwind's zinc steps with a slight green tinge, at about the
+     same brightness. */
+  --color-zinc-200: #e0e7e2;
+  --color-zinc-300: #cfd8d2;
+  --color-zinc-400: #9ba7a0;
+  --color-zinc-500: #6b776f;
+  --color-zinc-600: #4d5850;
+  --color-zinc-700: #3a443e;
+
   /* Preview panel docks beside the content from here up; below, it slides over. */
   --breakpoint-split: 72rem;
 }
@@ -71,7 +80,7 @@ body a.external-link:focus-visible::after {
 }
 
 body a > span {
-  color: #a1a1aa;
+  color: #9ba7a0;
 }
 
 /* Email link: label takes the link colour (white, yellow on hover); the
@@ -175,9 +184,9 @@ body a > span.email-address {
   --notch: 0.625rem;
   --divider-line: linear-gradient(
     to bottom,
-    #52525b 0 var(--notch),
+    #4d5850 0 var(--notch),
     #15291f var(--notch) calc(100% - var(--notch)),
-    #52525b calc(100% - var(--notch))
+    #4d5850 calc(100% - var(--notch))
   );
 }
 

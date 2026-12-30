@@ -238,7 +238,7 @@ export default function GlitchScramble() {
   return (
     <style>{`
       ::highlight(glitch-accent) { color: #d8e04e; }
-      ::highlight(glitch-dim) { color: #52525b; }
+      ::highlight(glitch-dim) { color: #4d5850; }
       ::highlight(glitch-bright) { color: #fff; }
       ::highlight(glitch-gap) { color: transparent; }
     `}</style>
